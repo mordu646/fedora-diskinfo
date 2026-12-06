@@ -4,7 +4,7 @@
 
 Name:           fedora-diskinfo
 Version:        1.0.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Qt S.M.A.R.T. and NVMe health monitor
 License:        GPL-3.0-or-later
 URL:            https://github.com/mordu646/fedora-diskinfo
@@ -46,3 +46,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/io.github
 %{_datadir}/icons/hicolor/*/apps/fedora-diskinfo.png
 %{_datadir}/metainfo/io.github.mordu646.FedoraDiskInfo.metainfo.xml
 %{_datadir}/polkit-1/actions/io.github.mordu646.FedoraDiskInfo.policy
+
+%changelog
+* Sun Dec 06 2026 mordu646 <mordu646@users.noreply.github.com> - 1.0.4-2
+- Rename icon to fedora-diskinfo
+- Use fedora-diskinfo name and icon in the autostart entry
+- Add README (en/de)
