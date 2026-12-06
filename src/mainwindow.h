@@ -76,6 +76,8 @@ private:
     void setupAdvancedSystemBehaviorActions();
     void setupAdvancedDriveActions();
     void applyLanguage();
+    void showAboutDialog();
+    void showReadmeDialog();
     void applyTheme();
 
     QLabel *createValueBox();
@@ -362,6 +364,7 @@ private:
     ResponsiveTableLayout *m_tableLayoutController =
         nullptr;
 
+    QToolButton *m_hamburgerButton = nullptr;
     QMenu *m_fileMenu = nullptr;
     QMenu *m_editMenu = nullptr;
     QMenu *m_settingsMenu = nullptr;
@@ -381,6 +384,8 @@ private:
     QMenu *m_themeMenu = nullptr;
     QMenu *m_zoomMenu = nullptr;
 
+    QAction *m_aboutAction = nullptr;
+    QAction *m_readmeAction = nullptr;
     QAction *m_saveTextAction = nullptr;
     QAction *m_saveImageAction = nullptr;
     QAction *m_quitAction = nullptr;
@@ -416,8 +421,6 @@ private:
     QAction *m_englishAction = nullptr;
     QAction *m_germanAction = nullptr;
     QActionGroup *m_languageGroup = nullptr;
-
-    QAction *m_aboutAction = nullptr;
 
     QTimer *m_autoRefreshTimer = nullptr;
     QTimer *m_autoDetectionTimer = nullptr;

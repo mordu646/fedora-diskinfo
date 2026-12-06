@@ -867,8 +867,7 @@ void SmartctlBackend::start()
     m_helper->start(
         QStringLiteral("/usr/bin/pkexec"),
         {
-            QCoreApplication::applicationFilePath(),
-            QStringLiteral("--privileged-helper")
+            QStringLiteral(LINDISKINFO_HELPER_PATH)
         }
     );
 }

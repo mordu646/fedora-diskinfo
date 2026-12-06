@@ -1,102 +1,49 @@
-# LinDiskInfo
+<!-- SPDX-FileCopyrightText: 2026 PacmanicS -->
+<!-- SPDX-FileCopyrightText: 2026 mordu -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-FileCopyrightText: 2026 mordu -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-LinDiskInfo is a Qt-based S.M.A.R.T. and NVMe health monitor for Linux, featuring a clean interface inspired by CrystalDiskInfo.
+# Fedora DiskInfo
 
-LinDiskInfo is an independent Linux project. It does not use CrystalDiskInfo source code, libraries, binaries or assets.
+## Deutsch
 
-<p align="center">
-  <img src="screenshots/main.webp" alt="LinDiskInfo main interface" width="90%">
-</p>
+Fedora DiskInfo ist ein Qt-basierter S.M.A.R.T.- und NVMe-Laufwerksmonitor für Linux mit einer vertrauten, von CrystalDiskInfo inspirierten Oberfläche.
 
-## Features
+### Installation über COPR
 
-- ATA and SATA S.M.A.R.T. information
-- NVMe health and lifetime statistics
-- Conservative SATA SSD remaining-life reporting when smartctl exposes a recognized lifetime metric
-- Temperature monitoring and configurable warning thresholds
-- S.M.A.R.T. attribute tables and multiple raw-value formats
-- NVMe PCIe transfer-mode information
-- USB and external-storage detection
-- MegaRAID physical-drive support where exposed by smartctl
-- AAM and APM controls for supported ATA drives
-- S.M.A.R.T. self-tests and device logs
-- Historical health and temperature graphs
-- System tray integration
-- Automatic device detection and refresh
-- English and German interface
-- System and dark themes plus ten optional integrated waifu themes
+```bash
+sudo dnf copr enable mordu646/fedora-diskinfo
+sudo dnf install fedora-diskinfo
+```
 
-## Waifu Themes
+Sobald das COPR-Repository aktiviert ist und AppStream-Metadaten veröffentlicht sind, erscheint Fedora DiskInfo in GNOME Software. Die Verfügbarkeit hängt von einer erfolgreichen Veröffentlichung des COPR-Repositories ab.
 
-LinDiskInfo includes ten optional integrated waifu themes alongside the regular system and dark themes.
+### Architektur und Hinweise
 
-<p align="center">
-  <img src="screenshots/screenshot1.webp" alt="LinDiskInfo waifu theme 1" width="32%">
-  <img src="screenshots/screenshot2.webp" alt="LinDiskInfo waifu theme 2" width="32%">
-  <img src="screenshots/screenshot3.webp" alt="LinDiskInfo waifu theme 3" width="32%">
-</p>
+Die Oberfläche läuft als normaler Benutzer. Für privilegierte SMART-Abfragen wird ein separater, eingeschränkter Helper per polkit autorisiert. SMART- und NVMe-Werte stammen von smartmontools/smartctl. Paketierung und COPR-Anleitung: `copr-anleitung.md`; Änderungen und bekannte Einschränkungen: `CHANGES-FEDORA.md`.
 
-## Runtime requirements
+### Credits und Lizenz
 
-- Linux
-- Qt 6 Widgets
-- smartmontools / smartctl
-- polkit / pkexec
+Basierend auf dem unabhängigen Projekt [LinDiskInfo von PacmanicS](https://github.com/pacmanics/lindiskinfo), Copyright © 2026 PacmanicS, GPL-3.0-or-later. Laut Auftrag wurde die Erlaubnis für den Fedora-Port erteilt. Fedora-Port von mordu. CrystalDiskInfo ist ausschließlich Designinspiration; es wird kein CrystalDiskInfo-Code verwendet. Siehe `LICENSE`.
 
-## Build requirements
+## English
 
-- CMake 3.21 or newer
-- C++20 compiler
-- Qt 6 development files
-- Ninja or another CMake-supported build system
+Fedora DiskInfo is a Qt-based S.M.A.R.T. and NVMe drive health monitor for Linux, with a familiar interface inspired by CrystalDiskInfo.
 
-## Build
+### Install from COPR
 
-    cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-    cmake --build build
+```bash
+sudo dnf copr enable mordu646/fedora-diskinfo
+sudo dnf install fedora-diskinfo
+```
 
-## Install
+Once the COPR repository is enabled and its AppStream metadata is published, Fedora DiskInfo appears in GNOME Software. Availability depends on successful publication of the COPR repository.
 
-    cmake --install build --prefix /usr
+### Architecture and notes
 
-Linux packages should normally stage installation with DESTDIR instead of writing directly into the live filesystem during package creation.
+The GUI runs as an ordinary user. A separate restricted helper is authorized via polkit for privileged SMART queries. SMART and NVMe data are provided by smartmontools/smartctl. See `copr-anleitung.md` for packaging and `CHANGES-FEDORA.md` for changes and known limitations.
 
-## Privileged SMART access
+### Credits and license
 
-The LinDiskInfo graphical interface runs as the normal unprivileged user.
-
-When privileged S.M.A.R.T. access is required, LinDiskInfo starts a dedicated helper through pkexec. The helper uses a restricted JSON protocol and invokes /usr/bin/smartctl only with validated devices, device types and supported operations.
-
-LinDiskInfo may request authentication at startup to access privileged S.M.A.R.T. data. Only the dedicated helper is elevated through pkexec. The graphical application itself continues to run as the normal user.
-
-## Privacy
-
-LinDiskInfo can optionally maintain local device-health history in the user's application-data directory.
-
-History device keys are stored as SHA-256 based identifiers instead of plaintext drive serial numbers.
-
-Legacy plaintext history keys are migrated automatically when the history file is loaded.
-
-## License
-
-LinDiskInfo is free software licensed under GPL-3.0-or-later.
-
-Copyright © 2026 PacmanicS
-
-Project website: https://pacmanics.com
-
-See LICENSE for the full GNU General Public License version 3 text.
-
-## Third-party software
-
-LinDiskInfo uses Qt 6 and communicates with smartmontools / smartctl.
-
-smartmontools / smartctl is distributed under GPL-2.0-or-later.
-
-Qt 6 is distributed under the applicable Qt licensing terms.
-
-## Design inspiration
-
-The LinDiskInfo interface is inspired by CrystalDiskInfo.
-
-CrystalDiskInfo is not a bundled component or dependency of LinDiskInfo.
+Based on [LinDiskInfo by PacmanicS](https://github.com/pacmanics/lindiskinfo), Copyright © 2026 PacmanicS, GPL-3.0-or-later. Permission for this Fedora port was stated by the requester. Fedora port by mordu. CrystalDiskInfo is design inspiration only; no CrystalDiskInfo code is used. See `LICENSE`.

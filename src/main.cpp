@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "mainwindow.h"
-#include "privilegedhelper.h"
 
 #include <QApplication>
 #include <QCoreApplication>
@@ -78,15 +77,6 @@ bool activateExistingInstance(
 
 int main(int argc, char *argv[])
 {
-    if (argc >= 2 &&
-        QString::fromLocal8Bit(argv[1]) ==
-            QStringLiteral("--privileged-helper")) {
-
-        QCoreApplication app(argc, argv);
-
-        return runPrivilegedHelper();
-    }
-
 #if defined(Q_OS_UNIX)
     if (!qEnvironmentVariableIsSet(
             "LINDISKINFO_DEBUG"
@@ -110,7 +100,7 @@ int main(int argc, char *argv[])
 
     QGuiApplication::setDesktopFileName(
         QStringLiteral(
-            "lindiskinfo"
+            "io.github.mordu646.FedoraDiskInfo"
         )
     );
 
@@ -129,7 +119,7 @@ int main(int argc, char *argv[])
     );
 
     QCoreApplication::setApplicationVersion(
-        QStringLiteral("1.0.4")
+        QStringLiteral(FEDORA_DISKINFO_VERSION)
     );
 
     QCoreApplication::setOrganizationName(

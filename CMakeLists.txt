@@ -10,6 +10,8 @@ project(LinDiskInfo
 
 include(GNUInstallDirs)
 
+# Fedora uses /usr/libexec for package-private helper programs.
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -50,6 +52,7 @@ qt_add_executable(
     src/ui/mainwindowadvancedsystem.cpp
     src/ui/mainwindowadvanceddrive.cpp
     src/ui/mainwindowlanguage.cpp
+    src/ui/aboutdialogs.cpp
     src/reports/mainwindowreports.cpp
     src/history/mainwindowhistory.cpp
     src/history/lindiskhistoryplot.cpp
@@ -64,8 +67,6 @@ qt_add_executable(
     src/ui/responsivetablelayout.h
     src/smartctlbackend.cpp
     src/smartctlbackend.h
-    src/privilegedhelper.cpp
-    src/privilegedhelper.h
 )
 
 qt_add_resources(
@@ -92,11 +93,47 @@ qt_add_resources(
 )
 
 
+target_compile_definitions(
+    lindiskinfo
+    PRIVATE
+        LINDISKINFO_HELPER_PATH="${CMAKE_INSTALL_FULL_LIBEXECDIR}/fedora-diskinfo/fedora-diskinfo-helper"
+        FEDORA_DISKINFO_VERSION="${PROJECT_VERSION}"
+)
+
 target_link_libraries(
     lindiskinfo
     PRIVATE
         Qt6::Widgets
         Qt6::Network
+)
+
+qt_add_executable(
+    lindiskinfo-helper
+    src/privilegedhelper_main.cpp
+    src/privilegedhelper.cpp
+    src/privilegedhelper.h
+)
+
+target_link_libraries(
+    lindiskinfo-helper
+    PRIVATE
+        Qt6::Core
+)
+
+set_target_properties(lindiskinfo PROPERTIES OUTPUT_NAME fedora-diskinfo)
+set_target_properties(lindiskinfo-helper PROPERTIES OUTPUT_NAME fedora-diskinfo-helper)
+
+install(
+    TARGETS lindiskinfo-helper
+    RUNTIME DESTINATION
+        ${CMAKE_INSTALL_LIBEXECDIR}/fedora-diskinfo
+)
+
+install(
+    FILES
+        data/io.github.mordu646.FedoraDiskInfo.policy
+    DESTINATION
+        ${CMAKE_INSTALL_DATADIR}/polkit-1/actions
 )
 
 install(
@@ -106,14 +143,14 @@ install(
 )
 
 configure_file(
-    data/lindiskinfo.desktop.in
-    ${CMAKE_CURRENT_BINARY_DIR}/lindiskinfo.desktop
+    data/fedora-diskinfo.desktop.in
+    ${CMAKE_CURRENT_BINARY_DIR}/io.github.mordu646.FedoraDiskInfo.desktop
     @ONLY
 )
 
 install(
     FILES
-        ${CMAKE_CURRENT_BINARY_DIR}/lindiskinfo.desktop
+        ${CMAKE_CURRENT_BINARY_DIR}/io.github.mordu646.FedoraDiskInfo.desktop
     DESTINATION
         ${CMAKE_INSTALL_DATADIR}/applications
 )
@@ -139,7 +176,7 @@ endforeach()
 
 install(
     FILES
-        data/io.github.pacmanics.lindiskinfo.metainfo.xml
+        data/io.github.mordu646.FedoraDiskInfo.metainfo.xml
     DESTINATION
         ${CMAKE_INSTALL_DATADIR}/metainfo
 )
@@ -148,5 +185,5 @@ install(
     FILES
         LICENSE
     DESTINATION
-        ${CMAKE_INSTALL_DATADIR}/licenses/lindiskinfo
+        ${CMAKE_INSTALL_DATADIR}/licenses/fedora-diskinfo
 )

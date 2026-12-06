@@ -10,6 +10,8 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDialog>
+#include <QDesktopServices>
+#include <QUrl>
 #include <QDialogButtonBox>
 #include <QDir>
 #include <QFile>
@@ -967,65 +969,37 @@ void MainWindow::buildMenus()
     m_diskMenu =
         menuBar()->addMenu(QString());
 
-    m_helpMenu =
-        menuBar()->addMenu(QString());
+    m_helpMenu = new QMenu(menuBar());
 
-    m_aboutAction =
-        m_helpMenu->addAction(QString());
+    m_aboutAction = m_helpMenu->addAction(QString());
+    connect(m_aboutAction, &QAction::triggered, this,
+            &MainWindow::showAboutDialog);
+    m_readmeAction = m_helpMenu->addAction(QString());
+    connect(m_readmeAction, &QAction::triggered, this,
+            &MainWindow::showReadmeDialog);
+    m_helpMenu->addAction(tx("Original project (PacmanicS)", "Originalprojekt (PacmanicS)"), this, [] {
+        QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/pacmanics/lindiskinfo")));
+    });
+    m_helpMenu->addAction(QStringLiteral("GitHub"), this, [] {
+        QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/mordu646/fedora-diskinfo")));
+    });
 
-    connect(
-        m_aboutAction,
-        &QAction::triggered,
-        this,
-        [this]
-        {
-            const QString description =
-                tx(
-                    "A Qt-based S.M.A.R.T. and NVMe health monitor for Linux, featuring a clean interface inspired by CrystalDiskInfo.",
-                    "Ein Qt-basierter S.M.A.R.T.- und NVMe-Zustandsmonitor für Linux mit einer übersichtlichen, von CrystalDiskInfo inspirierten Benutzeroberfläche."
-                );
-
-            const QString thirdPartyTitle =
-                tx(
-                    "Third-party software",
-                    "Drittanbieter-Software"
-                );
-
-            const QString qtLicense =
-                tx(
-                    "Qt 6 — The Qt Company, under the applicable Qt license",
-                    "Qt 6 — The Qt Company, gemäß der jeweils anwendbaren Qt-Lizenz"
-                );
-
-            QMessageBox::about(
-                this,
-                tx(
-                    "About LinDiskInfo",
-                    "Über LinDiskInfo"
-                ),
-                QStringLiteral(
-                    "<h2>LinDiskInfo %1</h2>"
-                    "<p>%2</p>"
-                    "<p>"
-                    "<b>Copyright © 2026 PacmanicS</b><br>"
-                    "GPL-3.0-or-later"
-                    "</p>"
-                    "<hr>"
-                    "<p><b>%3</b></p>"
-                    "<p>"
-                    "smartmontools / smartctl — GPL-2.0-or-later<br>"
-                    "%4"
-                    "</p>"
-                ).arg(
-                    QCoreApplication::
-                        applicationVersion(),
-                    description,
-                    thirdPartyTitle,
-                    qtLicense
-                )
-            );
-        }
-    );
+    m_hamburgerButton = new QToolButton(menuBar());
+    m_hamburgerButton->setObjectName(QStringLiteral("fedoraDiskInfoMenuButton"));
+    m_hamburgerButton->setPopupMode(QToolButton::InstantPopup);
+    m_hamburgerButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    const QIcon menuIcon = QIcon::fromTheme(QStringLiteral("open-menu-symbolic"));
+    m_hamburgerButton->setIcon(menuIcon);
+    if (menuIcon.isNull()) {
+        m_hamburgerButton->setText(QStringLiteral("☰"));
+        m_hamburgerButton->setToolButtonStyle(Qt::ToolButtonTextOnly);
+    } else {
+        m_hamburgerButton->setText(QString());
+        m_hamburgerButton->setToolButtonStyle(Qt::ToolButtonIconOnly);
+    }
+    m_hamburgerButton->setToolTip(tx("Menu", "Menü"));
+    m_hamburgerButton->setMenu(m_helpMenu);
+    menuBar()->setCornerWidget(m_hamburgerButton, Qt::TopRightCorner);
 
 
     m_languageMenu =

@@ -53,6 +53,10 @@ void MainWindow::applyLanguage()
         tx("&Help", "&Hilfe")
     );
 
+    m_aboutAction->setText(tx("About Fedora DiskInfo", "Über Fedora DiskInfo"));
+    m_readmeAction->setText(tx("Read me", "Liesmich"));
+    m_hamburgerButton->setToolTip(tx("Menu", "Menü"));
+
     m_languageMenu->setTitle(
         tx("&Language", "&Sprache")
     );
@@ -437,11 +441,10 @@ void MainWindow::applyLanguage()
     );
 
     m_aboutAction->setText(
-        tx(
-            "About LinDiskInfo",
-            "Über LinDiskInfo"
-        )
+        tx("About Fedora DiskInfo", "Über Fedora DiskInfo")
     );
+    m_readmeAction->setText(tx("Read me", "Liesmich"));
+    m_hamburgerButton->setToolTip(tx("Menu", "Menü"));
 
     m_healthCaption->setText(
         tx(

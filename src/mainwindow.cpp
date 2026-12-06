@@ -256,7 +256,7 @@ const QString savedTemperatureUnit =
     applyTheme();
 
     setWindowTitle(
-        QStringLiteral("LinDiskInfo %1")
+        QStringLiteral("Fedora DiskInfo %1")
             .arg(QCoreApplication::applicationVersion())
     );
     resize(1050, 720);
