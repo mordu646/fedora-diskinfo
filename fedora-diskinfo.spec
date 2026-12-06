@@ -8,7 +8,7 @@ Release:        1%{?dist}
 Summary:        Qt S.M.A.R.T. and NVMe health monitor
 License:        GPL-3.0-or-later
 URL:            https://github.com/mordu646/fedora-diskinfo
-Source0:        %{url}/archive/refs/tags/v%{version}-fedora1.tar.gz
+Source0:        %{url}/archive/refs/tags/v%{version}-fedora2.tar.gz
 
 BuildRequires:  cmake
 BuildRequires:  ninja-build
@@ -25,7 +25,7 @@ Requires:       polkit
 Fedora DiskInfo is a Qt desktop monitor for S.M.A.R.T. and NVMe device health.
 
 %prep
-%autosetup -n %{name}-%{version}-fedora1
+%autosetup -n %{name}-%{version}-fedora2
 
 %build
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=%{_prefix} -DCMAKE_INSTALL_LIBEXECDIR=%{_libexecdir}
@@ -43,6 +43,6 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/io.github
 %{_bindir}/fedora-diskinfo
 %{_libexecdir}/fedora-diskinfo/fedora-diskinfo-helper
 %{_datadir}/applications/io.github.mordu646.FedoraDiskInfo.desktop
-%{_datadir}/icons/hicolor/*/apps/lindiskinfo.png
+%{_datadir}/icons/hicolor/*/apps/fedora-diskinfo.png
 %{_datadir}/metainfo/io.github.mordu646.FedoraDiskInfo.metainfo.xml
 %{_datadir}/polkit-1/actions/io.github.mordu646.FedoraDiskInfo.policy

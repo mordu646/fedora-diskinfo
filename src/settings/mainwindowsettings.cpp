@@ -164,7 +164,7 @@ QString MainWindow::autostartPath() const
             QStandardPaths::ConfigLocation
         ) +
         QStringLiteral(
-            "/autostart/lindiskinfo.desktop"
+            "/autostart/fedora-diskinfo.desktop"
         );
 }
 
@@ -220,10 +220,10 @@ void MainWindow::setStartWithSystem(
     out
         << "[Desktop Entry]\n"
         << "Type=Application\n"
-        << "Name=LinDiskInfo\n"
+        << "Name=Fedora DiskInfo\n"
         << "Exec=\"" << executable
         << "\" --autostart\n"
-        << "Icon=lindiskinfo\n"
+        << "Icon=fedora-diskinfo\n"
         << "Terminal=false\n";
 }
 

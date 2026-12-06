@@ -106,7 +106,7 @@ int main(int argc, char *argv[])
 
     const QIcon applicationIcon(
         QStringLiteral(
-            ":/icons/lindiskinfo.png"
+            ":/icons/fedora-diskinfo.png"
         )
     );
 

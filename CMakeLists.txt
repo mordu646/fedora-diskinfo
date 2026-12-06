@@ -77,7 +77,7 @@ qt_add_resources(
     BASE
         "${CMAKE_CURRENT_SOURCE_DIR}/data/icons/hicolor/256x256/apps"
     FILES
-        data/icons/hicolor/256x256/apps/lindiskinfo.png
+        data/icons/hicolor/256x256/apps/fedora-diskinfo.png
 )
 
 
@@ -168,7 +168,7 @@ foreach(
 )
     install(
         FILES
-            data/icons/hicolor/${LINDISKINFO_ICON_SIZE}x${LINDISKINFO_ICON_SIZE}/apps/lindiskinfo.png
+            data/icons/hicolor/${LINDISKINFO_ICON_SIZE}x${LINDISKINFO_ICON_SIZE}/apps/fedora-diskinfo.png
         DESTINATION
             ${CMAKE_INSTALL_DATADIR}/icons/hicolor/${LINDISKINFO_ICON_SIZE}x${LINDISKINFO_ICON_SIZE}/apps
     )

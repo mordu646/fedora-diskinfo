@@ -1,49 +1,50 @@
-<!-- SPDX-FileCopyrightText: 2026 PacmanicS -->
-<!-- SPDX-FileCopyrightText: 2026 mordu -->
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- SPDX-FileCopyrightText: 2026 mordu -->
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-
 # Fedora DiskInfo
 
-## Deutsch
+Fedora port of [LinDiskInfo](https://github.com/pacmanics/lindiskinfo) by PacmanicS: a Qt 6 based S.M.A.R.T. and NVMe health monitor with a CrystalDiskInfo-inspired interface.
 
-Fedora DiskInfo ist ein Qt-basierter S.M.A.R.T.- und NVMe-Laufwerksmonitor für Linux mit einer vertrauten, von CrystalDiskInfo inspirierten Oberfläche.
+Ported with the permission of the original author. Licensed under GPL-3.0, see `LICENSE`.
 
-### Installation über COPR
-
-```bash
-sudo dnf copr enable mordu646/fedora-diskinfo
-sudo dnf install fedora-diskinfo
-```
-
-Sobald das COPR-Repository aktiviert ist und AppStream-Metadaten veröffentlicht sind, erscheint Fedora DiskInfo in GNOME Software. Die Verfügbarkeit hängt von einer erfolgreichen Veröffentlichung des COPR-Repositories ab.
-
-### Architektur und Hinweise
-
-Die Oberfläche läuft als normaler Benutzer. Für privilegierte SMART-Abfragen wird ein separater, eingeschränkter Helper per polkit autorisiert. SMART- und NVMe-Werte stammen von smartmontools/smartctl. Paketierung und COPR-Anleitung: `copr-anleitung.md`; Änderungen und bekannte Einschränkungen: `CHANGES-FEDORA.md`.
-
-### Credits und Lizenz
-
-Basierend auf dem unabhängigen Projekt [LinDiskInfo von PacmanicS](https://github.com/pacmanics/lindiskinfo), Copyright © 2026 PacmanicS, GPL-3.0-or-later. Laut Auftrag wurde die Erlaubnis für den Fedora-Port erteilt. Fedora-Port von mordu. CrystalDiskInfo ist ausschließlich Designinspiration; es wird kein CrystalDiskInfo-Code verwendet. Siehe `LICENSE`.
+![Main window](screenshots/main.webp)
 
 ## English
 
-Fedora DiskInfo is a Qt-based S.M.A.R.T. and NVMe drive health monitor for Linux, with a familiar interface inspired by CrystalDiskInfo.
+### Install (Fedora 45)
 
-### Install from COPR
+    sudo dnf copr enable mordu/fedora-diskinfo
+    sudo dnf install fedora-diskinfo
 
-```bash
-sudo dnf copr enable mordu646/fedora-diskinfo
-sudo dnf install fedora-diskinfo
-```
+Start it from the application menu or with `fedora-diskinfo`. Disk access is granted via polkit (pkexec); the GUI itself runs unprivileged.
 
-Once the COPR repository is enabled and its AppStream metadata is published, Fedora DiskInfo appears in GNOME Software. Availability depends on successful publication of the COPR repository.
+### Build from source
 
-### Architecture and notes
+    sudo dnf install gcc-c++ cmake ninja-build qt6-qtbase-devel qt6-qttools-devel qt6-qtwayland smartmontools nvme-cli polkit
+    cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build build
+    sudo cmake --install build
 
-The GUI runs as an ordinary user. A separate restricted helper is authorized via polkit for privileged SMART queries. SMART and NVMe data are provided by smartmontools/smartctl. See `copr-anleitung.md` for packaging and `CHANGES-FEDORA.md` for changes and known limitations.
+### Why this port?
 
-### Credits and license
+People are creatures of habit. The familiar look and feel makes switching to Linux a little easier.
 
-Based on [LinDiskInfo by PacmanicS](https://github.com/pacmanics/lindiskinfo), Copyright © 2026 PacmanicS, GPL-3.0-or-later. Permission for this Fedora port was stated by the requester. Fedora port by mordu. CrystalDiskInfo is design inspiration only; no CrystalDiskInfo code is used. See `LICENSE`.
+## Deutsch
+
+### Installation (Fedora 45)
+
+    sudo dnf copr enable mordu/fedora-diskinfo
+    sudo dnf install fedora-diskinfo
+
+Start über das Anwendungsmenü oder mit `fedora-diskinfo`. Der Zugriff auf die Laufwerke läuft über polkit (pkexec); die Oberfläche selbst läuft ohne Root-Rechte.
+
+### Selbst bauen
+
+Siehe den englischen Abschnitt oben, die Befehle sind identisch.
+
+### Warum dieser Port?
+
+Der Mensch ist ein Gewohnheitstier. Die vertraute Optik erleichtert den Umstieg auf Linux.
+
+## Credits
+
+- Original: [LinDiskInfo](https://github.com/pacmanics/lindiskinfo), Copyright (c) 2026 PacmanicS, https://pacmanics.com
+- Uses Qt 6 and smartmontools / smartctl (GPL-2.0-or-later).
+- Interface inspired by CrystalDiskInfo. No CrystalDiskInfo code or assets are included.
